@@ -2,7 +2,8 @@
 
 **Training-Free Anomaly Detection with Consistent Answers and Visual Evidence**
 
-Woojun Lee, Jungi Lee, Pilsung Kang (Seoul National University)
+Woojun Lee, Jungi Lee, Pilsung Kang<sup>†</sup> (Seoul National University)<br>
+<sup>†</sup>Corresponding author
 
 [Paper](https://arxiv.org/abs/XXXX.XXXXX) · [Project page](https://dsba-lab.github.io/DecisionAD/)
 
