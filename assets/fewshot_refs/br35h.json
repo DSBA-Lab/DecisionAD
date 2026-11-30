@@ -1,0 +1,11 @@
+{
+ "0": {
+  "br35h": ["br35h/br35h/test/good/no116.jpg", "br35h/br35h/test/good/no193.jpg", "br35h/br35h/test/good/no1144.jpg", "br35h/br35h/test/good/no652.jpg", "br35h/br35h/test/good/no636.jpg", "br35h/br35h/test/good/no1212.jpg", "br35h/br35h/test/good/no1092.jpg", "br35h/br35h/test/good/no298.jpg"]
+ },
+ "1": {
+  "br35h": ["br35h/br35h/test/good/no574.jpg", "br35h/br35h/test/good/no449.jpg", "br35h/br35h/test/good/no1204.jpg", "br35h/br35h/test/good/no1035.jpg", "br35h/br35h/test/good/no1342.jpg", "br35h/br35h/test/good/no1321.jpg", "br35h/br35h/test/good/no607.jpg", "br35h/br35h/test/good/no994.jpg"]
+ },
+ "2": {
+  "br35h": ["br35h/br35h/test/good/no397.jpg", "br35h/br35h/test/good/no52.jpg", "br35h/br35h/test/good/no896.jpg", "br35h/br35h/test/good/no470.jpg", "br35h/br35h/test/good/no728.jpg", "br35h/br35h/test/good/no802.jpg", "br35h/br35h/test/good/no156.jpg", "br35h/br35h/test/good/no711.jpg"]
+ }
+}

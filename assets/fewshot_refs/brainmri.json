@@ -1,0 +1,11 @@
+{
+ "0": {
+  "brainmri": ["brainmri/brain_mri/test/good/20 no.jpg", "brainmri/brain_mri/test/good/N21.jpg", "brainmri/brain_mri/test/good/no 6.jpg", "brainmri/brain_mri/test/good/46 no.jpg", "brainmri/brain_mri/test/good/50 no.jpg", "brainmri/brain_mri/test/good/13 no.jpg", "brainmri/brain_mri/test/good/N5.jpg", "brainmri/brain_mri/test/good/No16.jpg"]
+ },
+ "1": {
+  "brainmri": ["brainmri/brain_mri/test/good/17 no.jpg", "brainmri/brain_mri/test/good/33 no.jpg", "brainmri/brain_mri/test/good/N16.jpg", "brainmri/brain_mri/test/good/no 8.jpg", "brainmri/brain_mri/test/good/7 no.jpg", "brainmri/brain_mri/test/good/41 no.jpg", "brainmri/brain_mri/test/good/no 95.jpg", "brainmri/brain_mri/test/good/no 94.jpg"]
+ },
+ "2": {
+  "brainmri": ["brainmri/brain_mri/test/good/42 no.jpg", "brainmri/brain_mri/test/good/30 no.jpg", "brainmri/brain_mri/test/good/34 no.jpg", "brainmri/brain_mri/test/good/no 1.jpg", "brainmri/brain_mri/test/good/N15.jpg", "brainmri/brain_mri/test/good/N21.jpg", "brainmri/brain_mri/test/good/no 90.jpg", "brainmri/brain_mri/test/good/N3.jpg"]
+ }
+}

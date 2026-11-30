@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DecisionAD: Training-Free Anomaly Detection with Consistent Answers and Visual Evidence</title>
+<meta name="description" content="DecisionAD is a training-free anomaly detector with the decision-model interface. It answers consistently, shows its evidence, and runs on site.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DecisionAD: Training-Free Anomaly Detection with Consistent Answers and Visual Evidence">
+<meta property="og:description" content="A training-free anomaly detector with the decision-model interface. It answers consistently, shows its evidence, and runs on site.">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1624" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2439'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%237da5d5'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%23e9eff3'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%23e9eff3'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%23de9419'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("dad-theme"); } catch (e) {}
+    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">DecisionAD</a>
+    <nav aria-label="Sections">
+      <a class="opt" href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a class="opt" href="#maps">Evidence maps</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <button class="theme" type="button" id="theme" aria-label="Switch between light and dark">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1><span class="name">DecisionAD</span>Training-Free Anomaly Detection with Consistent Answers and Visual Evidence</h1>
+    <div class="byline">
+      <ul class="authors">
+        <li><a href="https://orcid.org/0009-0006-0660-2960">Woojun Lee</a></li>
+        <li><a href="https://orcid.org/0000-0002-0496-5518">Jungi Lee</a></li>
+        <li><a href="https://orcid.org/0000-0001-7663-3937">Pilsung Kang</a><sup>*</sup></li>
+      </ul>
+      <p class="affil">Department of Industrial Engineering, Seoul National University</p>
+      <p class="affil"><span><sup>*</sup>Corresponding author</span></p>
+      <p class="lede">A training-free anomaly detector with the decision-model interface. It answers consistently, shows its evidence, and runs on site.</p>
+      <div class="actions">
+        <a class="btn primary" data-link="paper" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          <span>Paper <small></small></span>
+        </a>
+        <a class="btn" data-link="code" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5"/></svg>
+          <span>Code <small></small></span>
+        </a>
+        <a class="btn" href="#cite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>
+          <span>BibTeX</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="console" role="group" aria-label="Example. One image, two questions, one answer with an evidence map">
+      <div class="console-stage">
+        <div class="reveal" id="hero-reveal">
+          <img id="hero-photo" src="assets/img/hero/defect.webp" width="720" height="720" alt="Photo of a hazelnut with a crack">
+          <img id="hero-map" class="over pixel" src="assets/img/hero/defect-z.png" width="37" height="37" alt="Evidence map of the same image on the patch grid">
+          <span class="handle" aria-hidden="true"></span>
+          <span class="tag l" aria-hidden="true">Image</span>
+          <span class="tag r" aria-hidden="true">Evidence map</span>
+          <input type="range" min="0" max="100" value="50" step="1" aria-label="Reveal the evidence map over the image">
+        </div>
+        <div class="zscale" aria-hidden="true"><span>ordinary</span><i id="zramp"></i><span>rare</span></div>
+      </div>
+      <div class="console-body">
+        <fieldset>
+          <legend>Image</legend>
+          <div class="seg">
+            <label><input type="radio" name="sample" value="defect" checked>Hazelnut with a crack</label>
+            <label><input type="radio" name="sample" value="normal">Hazelnut without a defect</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Question</legend>
+          <div class="questions">
+            <label class="q"><input type="radio" name="polarity" value="1" checked>
+              <span class="sign" aria-hidden="true">+</span>
+              <span class="text" id="q-presence"></span>
+              <span class="kind">Presence question</span>
+            </label>
+            <label class="q"><input type="radio" name="polarity" value="-1">
+              <span class="sign" aria-hidden="true">&minus;</span>
+              <span class="text" id="q-absence"></span>
+              <span class="kind">Absence question</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Answer</legend>
+          <div class="answer" aria-live="polite">
+            <div class="row yes"><span>yes</span><span class="track"><span class="fill" id="bar-yes"></span></span><output id="p-yes"></output></div>
+            <div class="row no"><span>no</span><span class="track"><span class="fill" id="bar-no"></span></span><output id="p-no"></output></div>
+          </div>
+          <p class="fixed">Probability of a defect <b id="p-defect"></b> under both questions. Only the sign <span data-tex="\pi">&pi;</span> changes.
+            <span class="calc" id="calc"><i>u</i> = (<i>z<sub>L</sub></i> + <i>z<sub>s</sub></i>) / &radic;2 = (<span id="v-zl"></span> + <span id="v-zs"></span>) / &radic;2 = <span id="v-u"></span><br>
+            <i>P</i>(yes) = &Phi;(&pi;(<i>u</i> &minus; &tau;)) with &pi; = <span id="v-pi"></span> and &tau; = &Phi;<sup>&minus;1</sup>(0.95)</span></p>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block abstract" id="abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <div class="cols">
+      <p>Decision models answer typed questions with a probability for each answer instead of free-form text. Several of them now accept images, which allows an image to be inspected by asking whether it shows a defect, without defect data or task-specific training. On industrial images, the best of seven commercial decision models achieves a higher image-level AUROC than zero-shot anomaly detection (ZSAD) methods trained on auxiliary defect data. However, three challenges remain for reliable deployment. <span class="roman">(i)</span> Their answers are inconsistent, as the probability of a defect differs by up to 0.38 on average between asking whether an image is anomalous and asking whether it is normal. <span class="roman">(ii)</span> An answer shows neither what it is based on nor where the defect is. <span class="roman">(iii)</span> Every answer requires a large vision-language model behind an API, at fewer than two images per second under sequential requests.</p>
+      <p>We present DecisionAD, a training-free anomaly detector with the decision-model interface. It answers consistently, shows its evidence, and runs on site. <span class="roman">(i)</span> It reads only the polarity of the question and therefore yields the same probability of a defect for both questions whenever the polarity is parsed. <span class="roman">(ii)</span> It computes each answer with an evidence map, which marks the patches that support the answer and those rare within the image. <span class="roman">(iii)</span> It uses a frozen vision encoder and its paired text encoder, at 25 images per second on one GPU. On five industrial datasets, DecisionAD achieves the highest mean image-level AUROC (88.2) among 12 reproduced ZSAD methods and the seven decision models. It processes images about 15&times; faster than these models under sequential requests.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="challenges">
+  <div class="wrap">
+    <h2>Three challenges of decision models and how DecisionAD answers them</h2>
+    <ul class="pairs">
+      <li class="head" aria-hidden="true"><span></span><span>Decision models</span><span>DecisionAD</span></li>
+      <li>
+        <div class="topic"><span>(i)</span>Consistency under negation</div>
+        <p class="them"><span class="who">Decision models</span>The probability of a defect differs by up to 0.38 on average between the question and its negation, which ranking metrics do not reveal.</p>
+        <p class="ours"><span class="who">DecisionAD</span>It takes from the question only its polarity. A question and its negation yield the same probability of a defect whenever the polarity is parsed.</p>
+      </li>
+      <li>
+        <div class="topic"><span>(ii)</span>Evidence</div>
+        <p class="them"><span class="who">Decision models</span>An answer shows neither what it is based on nor where the defect is.</p>
+        <p class="ours"><span class="who">DecisionAD</span>Each answer comes with an evidence map. The pooled map and the answer score together determine the answer.</p>
+      </li>
+      <li>
+        <div class="topic"><span>(iii)</span>Throughput</div>
+        <p class="them"><span class="who">Decision models</span>Sequential requests yield fewer than two images per second, and every image must leave the site.</p>
+        <p class="ours"><span class="who">DecisionAD</span>It runs on site at 25 images per second on one GPU, about 15&times; faster than sequential requests.</p>
+      </li>
+    </ul>
+
+    <div class="duo">
+      <figure>
+        <div class="plate"><img src="assets/img/fig/concept.webp" width="1701" height="1020" loading="lazy" alt="Diagram comparing a ZSAD method, a decision model and DecisionAD by input, model and output. Only DecisionAD answers a question, stays consistent if the question is negated, returns an evidence map, needs no auxiliary training and runs on site."></div>
+        <figcaption><b>ZSAD methods, decision models, and DecisionAD.</b> All three use a vision-language model (VLM). ZSAD methods return a map but take no question, and decision models answer a question but return no map. DecisionAD returns both. The flame marks training on auxiliary defect data, &#9651; marks that only some methods train, and the snowflake marks a frozen model.</figcaption>
+      </figure>
+      <figure>
+        <div class="plate"><img src="assets/img/fig/polarity.webp" width="1400" height="1496" loading="lazy" alt="Four scatter plots of the answer to the presence question against the answer implied by the absence question. Three decision models scatter away from the diagonal with inconsistency 0.10, 0.04 and 0.38. DecisionAD lies on the diagonal with inconsistency 0.00."></div>
+        <figcaption><b>Answers to a question and its negation.</b> One dot per image of four industrial datasets. Consistent answers lie on the diagonal, and the number is the mean absolute difference of the two answers, the polarity inconsistency.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Decision models and DecisionAD</h3>
+    <div class="tablewrap"><table id="t-decision" aria-describedby="c-decision"></table></div>
+    <p class="note wide" id="c-decision">Means over the five industrial datasets. Image AUC is in %, inconsistency is the polarity inconsistency, and cost is the API fee per 1k images. Images per second assume sequential requests. Best in bold, second underlined.</p>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="wrap">
+    <h2>Answer and evidence from one pass of a frozen encoder</h2>
+    <div class="measure">
+      <p>DecisionAD has the input and output of a decision model but builds its answer from evidence in a frozen encoder. No weights are trained. The only external data is a set of 480 unlabeled natural images from COCO.</p>
+    </div>
+    <figure style="margin-top:1.8rem">
+      <button class="plate" type="button" id="zoom-open" aria-label="Enlarge the overview figure">
+        <img src="assets/img/fig/overview.webp" width="2600" height="1408" loading="lazy" alt="Overview of DecisionAD. A question parser reads the polarity of the question. A frozen vision encoder gives an answer score and two evidence maps, answer attribution and self-rarity. Both are standardized on natural images, added, refined with affinity features and pooled over windows of several sizes. The pooled map and the answer score give the answer probability.">
+      </button>
+      <figcaption class="wide"><b>Overview of DecisionAD.</b> (a) One forward and one backward pass of a frozen encoder give P(yes) for the question Q and an evidence map. The map of the evidence path at the bottom is pooled into the answer of the decision path at the top. (b) The modules of each path, numbered as in (a).</figcaption>
+    </figure>
+    <h3>Five principles</h3>
+    <ol class="principles">
+      <li><div><b>Polarity only</b><span>It takes from the question only its polarity, which sets the sign of the answer.</span></div></li>
+      <li><div><b>Answer score</b><span>A fixed prompt pair yields the answer score of the whole image.</span></div></li>
+      <li><div><b>Two evidence maps</b><span>Answer attribution shows where this score is sensitive, and self-rarity shows what is uncommon within the image.</span></div></li>
+      <li><div><b>One scale</b><span>The answer score and both kinds of evidence share one scale defined by unlabeled natural images, which removes the need for a fusion weight per dataset.</span></div></li>
+      <li><div><b>One computation</b><span>The pooled evidence map and the answer score together determine the answer. Answer and evidence thus come from the same computation.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="results">
+  <div class="wrap">
+    <h2>Highest mean image AUROC at 25 images per second</h2>
+    <div class="lead">
+      <div>
+        <p>On five industrial datasets, the mean image AUROC of DecisionAD (88.2) exceeds the best decision model (87.1) and the best ZSAD method (85.4). At 25.1 FPS, it is faster than 11 of the 12 ZSAD methods and about 15&times; faster than the decision models under sequential requests.</p>
+        <p class="note" id="c-chart"><b>Image AUROC versus throughput.</b> Mean image AUROC over the five industrial datasets. Decision models use sequential requests. Hollow markers have no evidence map.</p>
+      </div>
+      <div class="chart" id="chart">
+        <ul class="legend" aria-label="Legend">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="m-aux" cx="8" cy="8" r="5.5"/></svg>auxiliary-trained ZSAD</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="m-free" x="2.8" y="2.8" width="10.4" height="10.4" rx="1.5"/></svg>training-free ZSAD</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="m-dec" d="M8 1.6 14.4 8 8 14.4 1.6 8z"/></svg>decision model</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path class="m-ours" d="M8 .6l2.2 4.7 5.1.7-3.7 3.6.9 5.1L8 12.2l-4.5 2.5.9-5.1L.7 6l5.1-.7z"/></svg>DecisionAD</li>
+        </ul>
+        <svg class="plot" id="plot" role="img" aria-describedby="c-chart" aria-label="Scatter plot of mean image AUROC against throughput for 12 ZSAD methods, seven decision models and DecisionAD. All values are in the table below."></svg>
+        <div class="tip" id="tip" role="status"></div>
+      </div>
+    </div>
+
+    <h3>Comparison on industrial datasets</h3>
+    <div class="controls">
+      <fieldset>
+        <legend class="visually-hidden">Dataset</legend>
+        <div class="seg" id="ds-seg"></div>
+      </fieldset>
+    </div>
+    <div class="tablewrap"><table id="t-industrial" aria-describedby="c-industrial"></table></div>
+    <p class="note wide" id="c-industrial">Category macro, in %. Train is the data used to train for anomaly detection, where AD means auxiliary defect datasets. AUC denotes AUROC and PRO denotes AUPRO. The decision models return no map. FPS is measured on one GPU for the local methods and under sequential requests for the decision models. Best in bold, second underlined.</p>
+    <div class="measure" style="margin-top:1.4rem">
+      <p>Among the ZSAD methods, DecisionAD achieves the highest image AUROC on all five datasets. On average over the five datasets, it ranks first in all four metrics. With a few normal images, it outperforms five few-shot baselines in image AUROC across all datasets and reference counts while remaining training-free.</p>
+    </div>
+
+    <details>
+      <summary>Medical images</summary>
+      <div class="measure">
+        <p>Nine medical datasets are evaluated with all settings unchanged except the prompt pair. DecisionAD ranks first in AUPRO on ClinicDB (81.8), ColonDB (80.5), and TN3K (54.7), first in image AP on HeadCT (95.8), and second in image AUROC on HeadCT. It is weaker in pixel metrics on ISIC.</p>
+      </div>
+      <div class="tablewrap"><table id="t-medical" aria-describedby="c-medical"></table></div>
+      <p class="note wide" id="c-medical">Category macro, in %. HeadCT, BrainMRI, and Br35H have image-level metrics, and the other six datasets have pixel-level metrics. Best in bold, second underlined.</p>
+    </details>
+  </div>
+</section>
+
+<section class="block" id="maps">
+  <div class="wrap">
+    <h2>Evidence maps next to five ZSAD methods</h2>
+    <div class="viewer">
+      <div>
+        <div class="reveal" id="map-reveal">
+          <img id="map-image" src="assets/img/maps/s1-image.webp" width="320" height="320" loading="lazy" alt="">
+          <img id="map-heat" class="over" src="assets/img/maps/s1-ours.webp" width="320" height="320" loading="lazy" alt="">
+          <img id="map-gt" class="gt" src="assets/img/maps/s1-gt.png" width="320" height="320" loading="lazy" alt="">
+          <span class="handle" aria-hidden="true"></span>
+          <span class="tag l" aria-hidden="true">Image</span>
+          <span class="tag r" id="map-tag" aria-hidden="true">DecisionAD</span>
+          <input type="range" min="0" max="100" value="35" step="1" aria-label="Reveal the anomaly map over the image">
+        </div>
+        <p class="viewer-meta" id="map-meta"></p>
+      </div>
+      <div class="viewer-side">
+        <fieldset>
+          <legend>Example</legend>
+          <div class="thumbs" id="thumbs"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Map of</legend>
+          <div class="methods" id="methods"></div>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="gt-toggle" checked>Show the ground-truth contour</label>
+        <p class="note" style="margin:0">Comparison with the best training-free method and the four best auxiliary-trained methods in mean AUPRO. Green contours mark the ground truth, and each map colors its top 5% of pixels. On the MVTec AD zipper, DecisionAD covers each of several defects. On the VisA candle and the MPDD tubes, it marks small defects among repeated objects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cite">
+  <div class="wrap">
+    <h2>Cite</h2>
+    <div class="bib">
+      <button class="copy" type="button" id="copy">Copy</button>
+<pre id="bibtex">@article{lee2026decisionad,
+  title   = {DecisionAD: Training-Free Anomaly Detection with Consistent Answers and Visual Evidence},
+  author  = {Lee, Woojun and Lee, Jungi and Kang, Pilsung},
+  journal = {arXiv preprint arXiv:<span class="todo" id="bib-id">XXXX.XXXXX</span>},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Example images come from MVTec AD, VisA, MPDD, BTAD, Real-IAD, ClinicDB, and ColonDB. They are shown for illustration only and remain under the licenses of these datasets.</p>
+    <p>DecisionAD uses the C-RADIOv4 encoder with its SigLIP2 and SAM3 heads, which are distributed under their own licenses.</p>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom" aria-label="Overview figure">
+  <form method="dialog"><button type="submit">Close</button></form>
+  <img src="assets/img/fig/overview.webp" width="2600" height="1408" loading="lazy" alt="Overview of DecisionAD, enlarged">
+</dialog>
+
+<noscript><p style="padding:1rem;text-align:center">The interactive example, the chart and the tables need JavaScript. All numbers are in the paper.</p></noscript>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

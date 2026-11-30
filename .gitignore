@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+/manifests/
+/runs/
+/third_party/
+.DS_Store

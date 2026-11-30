@@ -1,0 +1,17 @@
+{
+ "0": {
+  "01": ["btad/01/train/ok/0308.bmp", "btad/01/train/ok/0027.bmp", "btad/01/train/ok/0171.bmp", "btad/01/train/ok/0349.bmp", "btad/01/train/ok/0363.bmp", "btad/01/train/ok/0105.bmp", "btad/01/train/ok/0082.bmp", "btad/01/train/ok/0276.bmp"],
+  "02": ["btad/02/train/ok/0197.png", "btad/02/train/ok/0151.png", "btad/02/train/ok/0194.png", "btad/02/train/ok/0290.png", "btad/02/train/ok/0048.png", "btad/02/train/ok/0014.png", "btad/02/train/ok/0340.png", "btad/02/train/ok/0335.png"],
+  "03": ["btad/03/train/ok/0023.bmp", "btad/03/train/ok/0895.bmp", "btad/03/train/ok/0876.bmp", "btad/03/train/ok/0145.bmp", "btad/03/train/ok/0971.bmp", "btad/03/train/ok/0135.bmp", "btad/03/train/ok/0712.bmp", "btad/03/train/ok/0912.bmp"]
+ },
+ "1": {
+  "01": ["btad/01/train/ok/0129.bmp", "btad/01/train/ok/0324.bmp", "btad/01/train/ok/0072.bmp", "btad/01/train/ok/0379.bmp", "btad/01/train/ok/0107.bmp", "btad/01/train/ok/0103.bmp", "btad/01/train/ok/0151.bmp", "btad/01/train/ok/0061.bmp"],
+  "02": ["btad/02/train/ok/0016.png", "btad/02/train/ok/0368.png", "btad/02/train/ok/0370.png", "btad/02/train/ok/0277.png", "btad/02/train/ok/0144.png", "btad/02/train/ok/0088.png", "btad/02/train/ok/0221.png", "btad/02/train/ok/0328.png"],
+  "03": ["btad/03/train/ok/0496.bmp", "btad/03/train/ok/0483.bmp", "btad/03/train/ok/0028.bmp", "btad/03/train/ok/0961.bmp", "btad/03/train/ok/0959.bmp", "btad/03/train/ok/0768.bmp", "btad/03/train/ok/0717.bmp", "btad/03/train/ok/0785.bmp"]
+ },
+ "2": {
+  "01": ["btad/01/train/ok/0357.bmp", "btad/01/train/ok/0145.bmp", "btad/01/train/ok/0154.bmp", "btad/01/train/ok/0199.bmp", "btad/01/train/ok/0342.bmp", "btad/01/train/ok/0028.bmp", "btad/01/train/ok/0073.bmp", "btad/01/train/ok/0394.bmp"],
+  "02": ["btad/02/train/ok/0062.png", "btad/02/train/ok/0004.png", "btad/02/train/ok/0097.png", "btad/02/train/ok/0314.png", "btad/02/train/ok/0073.png", "btad/02/train/ok/0166.png", "btad/02/train/ok/0199.png", "btad/02/train/ok/0169.png"],
+  "03": ["btad/03/train/ok/0073.bmp", "btad/03/train/ok/0909.bmp", "btad/03/train/ok/0321.bmp", "btad/03/train/ok/0196.bmp", "btad/03/train/ok/0022.bmp", "btad/03/train/ok/0774.bmp", "btad/03/train/ok/0440.bmp", "btad/03/train/ok/0376.bmp"]
+ }
+}

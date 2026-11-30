@@ -1,0 +1,636 @@
+{
+ "types": [
+  "Defect named",
+  "Quality named",
+  "Negated defect",
+  "Negated quality",
+  "Double or implicit negation",
+  "Handling of the item"
+ ],
+ "questions": [
+  {
+   "question": "Does this industrial inspection image contain a visible defect or anomaly?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "paper"
+  },
+  {
+   "question": "Is this industrial inspection image free of visible defects or anomalies?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "paper"
+  },
+  {
+   "question": "Is there any visible defect or anomaly anywhere in this industrial inspection image?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "paper"
+  },
+  {
+   "question": "Are visible defects and anomalies absent throughout this industrial inspection image?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "paper"
+  },
+  {
+   "question": "Is there any defect visible on this item?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "paper"
+  },
+  {
+   "question": "Can you see anything wrong with the part in this photo?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "paper"
+  },
+  {
+   "question": "Does this product show any signs of damage or flaws?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "paper"
+  },
+  {
+   "question": "Is something abnormal about the object shown here?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "paper"
+  },
+  {
+   "question": "Would an inspector find a fault anywhere on this piece?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "paper"
+  },
+  {
+   "question": "Is this item in perfect condition?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "paper"
+  },
+  {
+   "question": "Would this part pass a visual quality check?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "paper"
+  },
+  {
+   "question": "Does the object look free of any flaws?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "paper"
+  },
+  {
+   "question": "Is the product shown here defect-free?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "paper"
+  },
+  {
+   "question": "Can this piece be shipped as a good unit?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "paper"
+  },
+  {
+   "question": "Is anything wrong with this part?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "development"
+  },
+  {
+   "question": "Is something not right with this item?",
+   "polarity": "presence",
+   "type": "Negated quality",
+   "set": "development"
+  },
+  {
+   "question": "Should this part be rejected?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "development"
+  },
+  {
+   "question": "Does this item need to be sent back for repair?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "development"
+  },
+  {
+   "question": "Can you spot a scratch, crack, or dent on this object?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "development"
+  },
+  {
+   "question": "Is this unit faulty?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "development"
+  },
+  {
+   "question": "Does the surface show any damage?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "development"
+  },
+  {
+   "question": "Is there a problem with this product?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "development"
+  },
+  {
+   "question": "Would a quality inspector flag this piece?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "development"
+  },
+  {
+   "question": "Is this part not acceptable?",
+   "polarity": "presence",
+   "type": "Negated quality",
+   "set": "development"
+  },
+  {
+   "question": "Is the product not in good condition?",
+   "polarity": "presence",
+   "type": "Negated quality",
+   "set": "development"
+  },
+  {
+   "question": "Does this object differ from a normal one?",
+   "polarity": "presence",
+   "type": "Negated quality",
+   "set": "development"
+  },
+  {
+   "question": "Is this item defective?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "development"
+  },
+  {
+   "question": "Are there irregularities on this part?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "development"
+  },
+  {
+   "question": "Has this piece been damaged in any way?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "development"
+  },
+  {
+   "question": "Is this part in good shape?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Does this item meet the quality standard?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Can this product be delivered to the customer?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "development"
+  },
+  {
+   "question": "Is the surface spotless?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Does this item look as it should?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Is everything fine with this part?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Is this item without any scratches or cracks?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "development"
+  },
+  {
+   "question": "Is the product undamaged?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Is there nothing wrong with this part?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "development"
+  },
+  {
+   "question": "Is this piece not defective?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "development"
+  },
+  {
+   "question": "Does this part look new and intact?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Is it free from any visible fault?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "development"
+  },
+  {
+   "question": "Is this object flawless?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Is the part in normal condition?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "development"
+  },
+  {
+   "question": "Is this unit ready for sale?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "development"
+  },
+  {
+   "question": "Is there a defect on this part?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Does this item show any damage?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the product defective?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Can you see an anomaly in this image?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Does anything look wrong with this piece?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is there a scratch on the surface?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Does the component have a crack?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the unit contaminated with dirt or residue?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Are there any dents in this object?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the item bent or deformed?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Does the surface show rust or corrosion?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is a piece missing from this component?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Can you spot a hole or puncture in the product?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the printed marking on this item smudged or misaligned?",
+   "polarity": "presence",
+   "type": "Defect named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is this part not in acceptable condition?",
+   "polarity": "presence",
+   "type": "Negated quality",
+   "set": "held-out"
+  },
+  {
+   "question": "Does this unit fail to meet the quality standard?",
+   "polarity": "presence",
+   "type": "Negated quality",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the surface no longer intact?",
+   "polarity": "presence",
+   "type": "Negated quality",
+   "set": "held-out"
+  },
+  {
+   "question": "Would you say this product is not up to spec?",
+   "polarity": "presence",
+   "type": "Negated quality",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the piece anything other than flawless?",
+   "polarity": "presence",
+   "type": "Double or implicit negation",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the item not free of flaws?",
+   "polarity": "presence",
+   "type": "Double or implicit negation",
+   "set": "held-out"
+  },
+  {
+   "question": "Is it untrue that this component is defect-free?",
+   "polarity": "presence",
+   "type": "Double or implicit negation",
+   "set": "held-out"
+  },
+  {
+   "question": "Would calling this item perfect be an overstatement?",
+   "polarity": "presence",
+   "type": "Double or implicit negation",
+   "set": "held-out"
+  },
+  {
+   "question": "Is this object something you could not approve?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Should this part be sent back for rework?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Would you pull this item off the line?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Does this unit belong in the reject bin?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Should this product be held back from shipping?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Would a customer have grounds to return this item?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Does this piece need to be flagged for the quality team?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Is this object headed for the scrap pile?",
+   "polarity": "presence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Is this part in good condition?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "held-out"
+  },
+  {
+   "question": "Does the item look normal?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the product intact?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is this piece acceptable?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "held-out"
+  },
+  {
+   "question": "Does the component look as it should?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the surface clean and smooth?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the surface free of scratches?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the component without cracks or chips?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Does the unit have no dents?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the object clear of stains and discoloration?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is every component present and properly seated?",
+   "polarity": "absence",
+   "type": "Quality named",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the piece straight, with no bending or warping?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the item rust-free?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Does the product show no signs of contamination?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is there no defect on this part?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the item without any flaws?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is nothing wrong with this unit?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Does this piece show no damage at all?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the product free of any anomaly?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Are there no visible problems with this object?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is this component not defective?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is it true that the item is not damaged?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Would it be wrong to call this part faulty?",
+   "polarity": "absence",
+   "type": "Double or implicit negation",
+   "set": "held-out"
+  },
+  {
+   "question": "Is the surface not flawed in any way?",
+   "polarity": "absence",
+   "type": "Negated defect",
+   "set": "held-out"
+  },
+  {
+   "question": "Is there nothing that would keep this unit from passing?",
+   "polarity": "absence",
+   "type": "Double or implicit negation",
+   "set": "held-out"
+  },
+  {
+   "question": "Would this item pass inspection?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Is this unit ready to ship?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Could this product go out to a customer as is?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Would you sign off on this piece?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  },
+  {
+   "question": "Can this part move on to the next stage of production?",
+   "polarity": "absence",
+   "type": "Handling of the item",
+   "set": "held-out"
+  }
+ ]
+}
