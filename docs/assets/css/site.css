@@ -93,6 +93,9 @@ button, input, select { font: inherit; color: inherit; }
 .theme:hover { color: var(--ink); border-color: var(--ink-3); }
 .theme svg { width: 1.05rem; height: 1.05rem; }
 :root[data-theme="dark"] .theme .sun, :root:not([data-theme="dark"]) .theme .moon { display: none; }
+.bar .lab { display: inline-flex; align-items: center; gap: 0.5rem; flex: none; padding-left: 1.1rem; border-left: 1px solid var(--rule);
+  color: var(--ink-2); font-size: 0.94rem; font-weight: 600; white-space: nowrap; }
+.bar .lab img { width: 1.4rem; height: 1.4rem; border-radius: 0.2rem; }
 
 /* ------------------------------------------------------------------ hero */
 .hero { padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(2.5rem, 6vw, 4.5rem); }
@@ -107,8 +110,6 @@ h1 .name { display: block; font-size: 0.44em; font-weight: 600; letter-spacing: 
 .authors sup { font-weight: 400; color: var(--ink-3); line-height: 0; }
 .affil { margin: 0.3rem 0 0; color: var(--ink-2); font-size: 0.97rem; }
 .affil span { color: var(--ink-3); font-size: 0.9rem; }
-.affil.org { margin-top: 0.55rem; display: flex; align-items: center; gap: 0.55rem; }
-.affil.org img { width: 1.5rem; height: 1.5rem; flex: none; border-radius: 0.2rem; }
 .actions { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .btn { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.68rem 1.15rem; border-radius: 0.5rem; border: 1px solid var(--ink);
   text-decoration: none; font-weight: 600; font-size: 0.98rem; font-stretch: 104%; line-height: 1.2; cursor: pointer; background: transparent; color: var(--ink); }
@@ -355,6 +356,8 @@ dialog.zoom button { border: 1px solid #c9d1db; background: #fff; color: #0f2439
   body { font-size: 1rem; }
   .bar nav a.opt { display: none; }
   .bar .wrap { gap: 0.9rem; }
+  .bar .lab { padding-left: 0; border-left: 0; }
+  .bar .lab > span { display: none; }
   .pairs li { grid-template-columns: 1fr; }
   .lede { font-size: 1.1rem; }
   .abstract .cols { grid-template-columns: 1fr; }
