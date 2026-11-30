@@ -180,11 +180,26 @@
     <div class="measure">
       <p>DecisionAD has the input and output of a decision model but builds its answer from evidence in a frozen encoder. No weights are trained. The only external data is a set of 480 unlabeled natural images from COCO.</p>
     </div>
-    <figure style="margin-top:1.8rem">
-      <button class="plate" type="button" id="zoom-open" aria-label="Enlarge the overview figure">
-        <img src="assets/img/fig/overview.webp" width="2600" height="1408" loading="lazy" alt="Overview of DecisionAD. A question parser reads the polarity of the question. A frozen vision encoder gives an answer score and two evidence maps, answer attribution and self-rarity. Both are standardized on natural images, added, refined with affinity features and pooled over windows of several sizes. The pooled map and the answer score give the answer probability.">
-      </button>
-      <figcaption class="wide"><b>Overview of DecisionAD.</b> (a) One forward and one backward pass of a frozen encoder give P(yes) for the question Q and an evidence map. The map of the evidence path at the bottom is pooled into the answer of the decision path at the top. (b) The modules of each path, numbered as in (a).</figcaption>
+    <figure class="flow" id="flow">
+      <div class="flow-plate">
+        <div class="flow-scroll" id="flow-scroll">
+          <svg class="flow-svg" id="flow-svg" viewBox="0 0 1280 444" role="group" aria-label="Training-free inference. A question parser reads the polarity of the question. A frozen vision encoder gives an answer score and two evidence maps, answer attribution and self-rarity. They are standardized on natural images, added, refined with affinity features, and pooled over windows of several sizes. The pooled evidence and the answer score give the probability of the answer yes, next to the evidence map."></svg>
+        </div>
+        <ul class="flow-legend" aria-label="Legend">
+          <li><svg viewBox="-8 -8 16 16" class="sq" aria-hidden="true"><g class="flake"><path d="M-5.5 0h11M-2.75-4.76l5.5 9.52M2.75-4.76l-5.5 9.52"/></g></svg>frozen</li>
+          <li><svg viewBox="0 0 30 10" aria-hidden="true"><path class="l" d="M1 5h21"/><path class="h" d="M29 5l-8.5-3.4v6.8z"/></svg>per image</li>
+          <li><svg viewBox="0 0 30 10" aria-hidden="true"><rect class="l ref" x="1" y="1" width="28" height="8" rx="2.5"/></svg>computed once on natural images</li>
+          <li><svg viewBox="0 0 30 10" aria-hidden="true"><path class="l grad" d="M1 5h21"/><path class="h grad" d="M29 5l-8.5-3.4v6.8z"/></svg>gradient</li>
+          <li><svg viewBox="0 0 30 10" aria-hidden="true"><path class="l dot" d="M1 5h21"/><path class="h" d="M29 5l-8.5-3.4v6.8z"/></svg>question polarity</li>
+          <li>ordinary<span class="ramp" aria-hidden="true"></span>rare</li>
+        </ul>
+        <div class="flow-bar">
+          <button class="flow-play" id="flow-play" type="button" aria-label="Play"><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.3v11.4L13.6 8z"/></svg><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.5h3v11h-3zM9.4 2.5h3v11h-3z"/></svg></button>
+          <div class="flow-track"><span class="flow-rail"><i id="flow-fill"></i></span><ol class="flow-steps" id="flow-steps" aria-label="Steps of the method"></ol></div>
+        </div>
+        <div class="flow-detail" id="flow-detail"></div>
+      </div>
+      <figcaption class="wide"><b>Overview of DecisionAD.</b> One forward and one backward pass of a frozen encoder give P(yes) for the question Q and an evidence map. The map of the evidence path at the bottom is pooled into the answer of the decision path at the top. <button class="linklike" type="button" id="zoom-open">Show the figure of the paper</button></figcaption>
     </figure>
     <h3>Five principles</h3>
     <ol class="principles">
@@ -308,5 +323,8 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/flow-data.js"></script>
+<script src="assets/js/flow-ill.js"></script>
+<script src="assets/js/flow.js"></script>
 </body>
 </html>
