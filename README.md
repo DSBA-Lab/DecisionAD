@@ -5,7 +5,7 @@
 Woojun Lee, Jungi Lee, Pilsung Kang<sup>†</sup> (Seoul National University)<br>
 <sup>†</sup>Corresponding author
 
-[Paper](https://arxiv.org/abs/XXXX.XXXXX) · [Project page](https://dsba-lab.github.io/DecisionAD/)
+[Paper](https://arxiv.org/abs/2611.41111) · [Project page](https://dsba-lab.github.io/DecisionAD/)
 
 DecisionAD answers a yes/no question about defects in an image with a probability, and shows the evidence for its
 answer as a map. It uses a frozen vision encoder and its paired text encoder. Nothing is trained, and it needs neither
@@ -147,7 +147,7 @@ used, with the same values up to rounding and about 30% more time per image. `DE
 @article{lee2026decisionad,
   title   = {DecisionAD: Training-Free Anomaly Detection with Consistent Answers and Visual Evidence},
   author  = {Lee, Woojun and Lee, Jungi and Kang, Pilsung},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2611.41111},
   year    = {2026}
 }
 ```
