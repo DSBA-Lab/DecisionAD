@@ -1,0 +1,88 @@
+/* One inspection image, three routes from input to output. */
+.designs { padding-block: 1rem; }
+.design-question { display: flex; justify-content: center; }
+.paths { display: grid; grid-template-columns: 14% 1fr; gap: 6%; align-items: center; margin-top: 1.25rem; }
+.paths img { border-radius: .55rem; }
+.source { position: relative; }
+.source img { width: 100%; }
+.paths ul { list-style: none; margin: 0; padding: 0; position: relative; }
+.paths li { display: grid; grid-template-columns: 1fr 1.38fr 1.22fr; gap: 7%; position: relative; align-items: center; min-height: 6rem; padding: .75rem 1.25rem; background: var(--sunk); border-radius: .75rem; font-size: .96rem; line-height: 1.35; }
+.paths li + li { margin-top: .65rem; }
+.paths li.proposed { background: var(--answer-soft); box-shadow: inset 0 0 0 1px var(--answer); }
+.paths li > div { position: relative; }
+.paths li > div:last-child { display: flex; align-items: center; gap: .85rem; }
+.paths li > div:last-child img, .no-map { flex: none; width: 3.75rem; height: 3.75rem; }
+.no-map { border: 1.5px dashed var(--ink-3); border-radius: .55rem; }
+.paths b { font-size: 1.06rem; }
+.paths .proposed b, .paths strong { color: var(--answer-ink); }
+.paths small { display: block; margin-top: .18rem; color: var(--ink-2); font-size: .84rem; }
+.paths li::before, .paths li > div + div::before { content: ''; position: absolute; top: 50%; left: -4.5%; width: 4.5%; height: 1px; background: var(--ink-3); }
+.paths li > div + div::before { left: -2.75rem; width: 2rem; }
+.paths li > div + div::after { content: ''; position: absolute; left: -1.2rem; top: calc(50% - .2rem); width: .4rem; height: .4rem; border-right: 1px solid var(--ink-3); border-top: 1px solid var(--ink-3); transform: rotate(45deg); }
+.paths li:nth-child(2)::before { width: 7.5%; left: -7.5%; }
+.paths ul::before { content: ''; position: absolute; left: -4.5%; top: 3rem; bottom: 3rem; width: 1px; background: var(--ink-3); }
+.designs figcaption, #polarity figcaption { margin: 1rem auto 0; max-width: 54rem; text-align: center; text-wrap: balance; }
+
+/* All four models use identical 0–1 axes. */
+#polarity { --normal-dot: #105de6; --defect-dot: #bc630f; }
+:root[data-theme="dark"] #polarity { --normal-dot: #468eff; --defect-dot: #df8235; }
+.plot-filters, .plot-filters > label { display: flex; align-items: center; gap: .6rem; }
+.plot-filters { justify-content: space-between; flex-wrap: wrap; margin-block: 1.5rem 1rem; font-size: .93rem; }
+.plot-filters select { color: var(--ink); font: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: .5rem; padding: .45rem .6rem; cursor: pointer; }
+.normal-key, .defect-key { display: inline-block; width: .63rem; height: .63rem; margin-right: .38rem; background: var(--defect-dot); }
+.normal-key { border-radius: 50%; background: var(--normal-dot); }
+.clouds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+.cloud { text-align: center; font-size: .98rem; line-height: 1.25; }
+.cloud b { display: block; }
+.plane { position: relative; margin: 1rem .45rem 1.4rem 1.3rem; aspect-ratio: 1; background: var(--surface); box-shadow: 0 0 0 1px var(--rule); cursor: crosshair; }
+.plane::before { position: absolute; content: ''; top: 50%; left: 50%; width: 141.42%; border-top: 1px dashed var(--ink-3); transform: translate(-50%,-50%) rotate(-45deg); }
+.plane canvas { position: absolute; inset: 0; height: 100%; width: 100%; }
+.plane span { position: absolute; color: var(--ink-3); font-size: .74rem; }
+.north { top: -.45rem; right: calc(100% + .4rem); }
+.origin { top: calc(100% + .14rem); right: calc(100% + .35rem); }
+.east { top: calc(100% + .14rem); right: -.2rem; }
+.locator { position: absolute; transform: translate(-50%,-50%); height: .9rem; width: .9rem; border: 2px solid var(--ink); border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+.gap { display: block; font-size: .88rem; color: var(--ink-2); line-height: 1.6; }
+.gap strong { color: var(--ink); margin-left: .3rem; font-size: 1.02rem; }
+.cloud small { display: block; font-size: .8rem; color: var(--ink-3); }
+.cloud:last-child b, .cloud:last-child strong { color: var(--answer-ink); }
+.point-info { display: grid; place-items: center; min-height: 3rem; padding: .6rem; border-radius: .55rem; background: var(--sunk); margin-top: 1rem; color: var(--ink-2); font-size: .91rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+@media (max-width: 64rem) {
+  .paths { grid-template-columns: 10% 1fr; }
+  .paths li { padding-inline: .75rem; }
+  .paths li > div + div::before { width: 1.1rem; left: -1.65rem; }
+  .paths li > div + div::after { left: -1rem; }
+  .paths li > div:last-child { gap: .5rem; }
+  .paths li > div:last-child img, .no-map { width: 3rem; height: 3rem; }
+  .clouds { gap: 1rem; }
+  .cloud b { min-height: 2.5em; display: grid; align-items: end; }
+}
+@media (max-width: 52rem) {
+  .paths { display: block; margin-top: 1rem; }
+  .paths ul::before, .paths li::before { display: none; }
+  .source img { width: 5rem; margin: 0 auto 1rem; }
+  .clouds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cloud b { min-height: 0; }
+  .point-info { min-height: 4rem; }
+}
+@media (max-width: 40rem) {
+  .paths li { grid-template-columns: 1fr 1fr; gap: .5rem 9%; font-size: .87rem; }
+  .paths b { font-size: .92rem; }
+  .paths small { font-size: .78rem; }
+  .paths li > div:first-child { grid-column: 1 / -1; font-size: .76rem; color: var(--ink-3); }
+  .paths li > div:nth-child(2)::before, .paths li > div:nth-child(2)::after { display: none; }
+  .paths li > div:last-child img, .no-map { width: clamp(2rem, 8vw, 3rem); height: auto; aspect-ratio: 1; }
+  .plot-filters { justify-content: center; }
+  .cloud b { min-height: 2.5em; font-size: .88rem; }
+  .clouds { gap: .8rem; }
+  .gap, .gap strong { font-size: .79rem; }
+  .gap strong { margin-left: 0; }
+  .point-info { min-height: 5.8rem; font-size: .86rem; }
+  .designs figcaption, #polarity figcaption { text-align: left; }
+}
+@media (max-width: 24rem) {
+  .design-question .seg label, .plot-filters .seg label { padding-inline: .35rem; font-size: .81rem; }
+  .paths li > div:last-child { flex-direction: column; align-items: flex-start; }
+  .paths li > div + div::before { left: -1.18rem; width: .85rem; }
+  .paths li > div + div::after { left: -.8rem; }
+}

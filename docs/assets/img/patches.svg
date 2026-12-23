@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 450" preserveAspectRatio="none">
+  <defs>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="10" height="10" rx="2" fill="white"/>
+    </pattern>
+    <mask id="patch"><rect width="480" height="450" fill="url(#grid)"/></mask>
+    <radialGradient id="area"><stop stop-color="#1068ef" stop-opacity=".4"/><stop offset=".49" stop-color="#2795f3" stop-opacity=".17"/><stop offset="1" stop-color="#40accb" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hot"><stop stop-color="#ee7154" stop-opacity=".68"/><stop offset=".42" stop-color="#ffae64" stop-opacity=".44"/><stop offset="1" stop-color="#ff9961" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g mask="url(#patch)">
+    <ellipse cx="89" cy="251" rx="330" ry="125" transform="rotate(-32 89 251)" fill="url(#area)"/>
+    <ellipse cx="25" cy="124" rx="195" ry="125" fill="url(#area)" opacity=".6"/>
+    <ellipse cx="97" cy="253" rx="68" ry="47" transform="rotate(-33 97 253)" fill="url(#hot)"/>
+    <ellipse cx="180" cy="229" rx="37" ry="24" fill="url(#hot)" opacity=".65"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+/* Result tables and their link to the chart. Loaded after site.css, which holds the base table styles and the colours. */
+
+:root { --best-soft: #e1f4ea; --best-ink: #13543f; }
+:root[data-theme="dark"] { --best-soft: #143a2e; --best-ink: #8fe0bd; }
+
+/* scores: best has a tint and a check, second stays underlined (site.css) */
+tbody tr td.is-best { background: var(--best-soft) !important; color: var(--best-ink); }
+td .best::before { content: "✓"; margin-right: 0.3em; }
+th .goal { display: block; margin-top: 0.1rem; font-size: 0.75rem; font-weight: 500; color: var(--ink-3); }
+
+/* one method marked in both the industrial table and the chart */
+#t-industrial tr[data-method]:focus-visible { outline-offset: -2px; }
+#t-industrial tr.linked td { box-shadow: inset 0 1px var(--ink-3), inset 0 -1px var(--ink-3); }
+.plot .pt { transition: opacity 0.12s; }
+.plot.linking .pt:not(.on) { opacity: 0.25; }
+
+/* medical: one dataset at a time */
+.dataset-pick, .dataset-pick + .tablewrap { max-width: 46rem; margin-inline: auto; }
+
+/* small screens: one metric column at a time */
+.metric-pick { display: none; }
+@media (max-width: 60rem) {
+  :root { --ibar-max: 3rem; }
+  thead th { white-space: normal; }
+  td.barcell, th.barcell { min-width: 0; }
+}
+@media (max-width: 30rem) {
+  .tablewrap th, .tablewrap td { padding-inline: 0.45rem; }
+  td:first-child { white-space: normal; }
+}
+@media (max-width: 48rem) {
+  .metric-pick { display: flex; }
+  table[data-metric="0"] .m:not(.m0), table[data-metric="1"] .m:not(.m1), table[data-metric="2"] .m:not(.m2),
+  table[data-metric="3"] .m:not(.m3), table[data-metric="4"] .m:not(.m4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plot .pt { transition: none; }
+}

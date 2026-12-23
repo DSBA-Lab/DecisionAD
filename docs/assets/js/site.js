@@ -14,7 +14,6 @@
     for (var k in attrs) n.setAttribute(k, attrs[k]);
     return n;
   };
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------------------------------------------------------- links, theme, citation */
   document.querySelectorAll("[data-link]").forEach(function (a) {
@@ -36,7 +35,7 @@
 
   $("copy").addEventListener("click", function () {
     var btn = this, text = $("bibtex").textContent;
-    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy BibTeX"; }, 1600); };
     var select = function () {                     // fallback: select the entry and copy it the old way
       var r = document.createRange(); r.selectNodeContents($("bibtex"));
       var s = getSelection(); s.removeAllRanges(); s.addRange(r);
@@ -54,21 +53,9 @@
     var input = root.querySelector('input[type="range"]');
     var set = function () { root.style.setProperty("--pos", input.value + "%"); };
     input.addEventListener("input", set); set();
-    return { set: function (v) { input.value = v; set(); } };
   }
-  var heroReveal = reveal($("hero-reveal"));
+  reveal($("hero-reveal"));
   reveal($("map-reveal"));
-  if (!reduced) {                                  // one sweep on load shows that the divider moves
-    var t0 = null, from = 100, to = 50;
-    heroReveal.set(from);
-    var step = function (t) {
-      if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
-      heroReveal.set(from + (to - from) * e);
-      if (k < 1) requestAnimationFrame(step);
-    };
-    setTimeout(function () { requestAnimationFrame(step); }, 350);
-  }
 
   /* ---------------------------------------------------------------- the example: one image, two questions */
   var H = D.hero;
@@ -86,9 +73,10 @@
     $("hero-photo").src = "assets/img/hero/" + sample + ".webp";
     $("hero-photo").alt = sample === "defect" ? "Photo of a hazelnut with a crack" : "Photo of a hazelnut without a defect";
     $("hero-map").src = "assets/img/hero/" + sample + "-z.png";
-    $("p-yes").textContent = f2(yes); $("p-no").textContent = f2(1 - yes);
-    $("bar-yes").style.width = (yes * 100).toFixed(1) + "%"; $("bar-no").style.width = ((1 - yes) * 100).toFixed(1) + "%";
-    $("p-defect").textContent = f2(p);
+    var percent = function (v) { return (v * 100).toFixed(1) + "%"; };
+    $("p-yes").textContent = $("bar-yes").style.width = percent(yes);
+    $("p-no").textContent = $("bar-no").style.width = percent(1 - yes);
+    $("p-defect").textContent = percent(p);
     if (window.katex) {
       var tex = function (s) { return window.katex.renderToString(s, { throwOnError: false }); };
       var n2 = function (v) { return v.toFixed(2); };
@@ -109,18 +97,43 @@
   function valueCell(v, extraClass) {
     var td = el("td", extraClass || "");
     if (!v[0]) { td.textContent = DASH; td.classList.add("none"); return td; }
-    if (v[1]) td.appendChild(el("span", v[1], v[0])); else td.textContent = v[0];
+    if (v[1]) {
+      td.appendChild(el("span", v[1], v[0]));
+      td.setAttribute("aria-label", v[0] + (v[1] === "best" ? ", best" : ", second best"));
+      if (v[1] === "best") td.classList.add("is-best");
+    } else td.textContent = v[0];
     return td;
   }
-  function headRow(cells, cls) {
-    var tr = el("tr", cls || "");
+  var UP = "↑ Higher", DOWN = "↓ Lower";
+  function headRow(cells) {                                          // a cell is a text or [text, class, better direction]
+    var tr = el("tr");
     cells.forEach(function (c) {
-      var th = el("th", "", typeof c === "string" ? c : c.text);
+      var th = typeof c === "string" ? el("th", "", c) : el("th", c[1], c[0]);
       th.scope = "col";
-      if (c.span) th.colSpan = c.span;
+      if (c[2] === UP || c[2] === DOWN) th.appendChild(el("span", "goal", c[2]));
       tr.appendChild(th);
     });
     return tr;
+  }
+  function radios(seg, name, items, change) {                        // items are [value, text], the first one is checked
+    items.forEach(function (item, k) {
+      var label = el("label"), input = el("input");
+      input.type = "radio"; input.name = name; input.value = item[0]; input.checked = k === 0;
+      label.appendChild(input); label.appendChild(document.createTextNode(item[1]));
+      seg.appendChild(label);
+      input.addEventListener("change", function () { change(item[0]); });
+    });
+  }
+  function picker(table, cls, legend, name, items, change) {         // radio group above a table
+    var box = el("div", "controls " + cls), set = el("fieldset"), seg = el("div", "seg"), wrap = table.parentNode;
+    set.appendChild(el("legend", "visually-hidden", legend)); set.appendChild(seg); box.appendChild(set);
+    wrap.parentNode.insertBefore(box, wrap);
+    radios(seg, name, items, change);
+  }
+  function metricPicker(table, names) {                              // small screens show one metric column, see results.css
+    table.dataset.metric = 0;
+    picker(table, "metric-pick", "Metric", table.id + "-metric", names.map(function (n, i) { return [i, n]; }),
+      function (i) { table.dataset.metric = i; });
   }
   function groupRow(kind, span) {
     var tr = el("tr", "group"), td = el("td", "", kind);
@@ -132,66 +145,77 @@
     rows.forEach(function (r) {
       if (r.kind !== last && r.kind !== "DecisionAD") tb.appendChild(groupRow(r.kind, span));
       last = r.kind;
-      var tr = el("tr", r.kind === "DecisionAD" ? "ours" : "");
-      var th = el("td", "", r.method); tr.appendChild(th);
+      var ours = r.kind === "DecisionAD", tr = el("tr", ours ? "ours" : "");
+      tr.dataset.method = r.method;
+      tr.appendChild(el("td", "", r.method + (ours ? " (Ours)" : "")));
       make(r, tr); tb.appendChild(tr);
     });
     return tb;
   }
+  // the industrial table and the chart mark the same method; the chart sets markPoint
+  var markPoint = function () {};
+  function markRow(name) {
+    $("t-industrial").querySelectorAll("tr[data-method]").forEach(function (tr) { tr.classList.toggle("linked", tr.dataset.method === name); });
+  }
 
   (function decision() {
     var T = D.tables.decision, table = $("t-decision"), thead = el("thead");
-    thead.appendChild(headRow(["Model", "Image AUC", "Inconsistency", "Images per second", "Cost per 1k images", "Evidence map"]));
-    thead.querySelectorAll("th")[2].className = "barcell";
+    thead.appendChild(headRow(["Model", ["Image AUC", "m m0", UP], ["Inconsistency", "m m1 barcell", DOWN], ["Images per second", "m m2", UP],
+      ["Cost per 1k images", "m m3", DOWN], ["Evidence map", "m m4"]]));
     table.appendChild(thead);
+    metricPicker(table, T.columns);
     var max = Math.max.apply(null, T.rows.map(function (r) { return Number(r.values[1][0]); }));
     table.appendChild(body(T.rows, 6, function (r, tr) {
-      tr.appendChild(valueCell(r.values[0]));
-      var inc = valueCell(r.values[1], "barcell"), w = Number(r.values[1][0]) / max;
+      tr.appendChild(valueCell(r.values[0], "m m0"));
+      var inc = valueCell(r.values[1], "m m1 barcell"), w = Number(r.values[1][0]) / max;
       if (w > 0) { var bar = el("span", "ibar"); bar.style.width = "calc(var(--ibar-max) * " + w.toFixed(3) + ")"; inc.insertBefore(bar, inc.firstChild); }
       tr.appendChild(inc);
-      tr.appendChild(valueCell(r.values[2]));
+      tr.appendChild(valueCell(r.values[2], "m m2"));
       var cost = r.values[3][0] ? ["$" + r.values[3][0], r.values[3][1]] : ["", ""];
-      tr.appendChild(valueCell(cost));
-      var ev = el("td", r.values[4][0] ? "" : "none", r.values[4][0] ? "✓" : DASH);
-      ev.setAttribute("aria-label", r.values[4][0] ? "yes" : "no"); tr.appendChild(ev);
+      tr.appendChild(valueCell(cost, "m m3"));
+      tr.appendChild(el("td", "m m4" + (r.values[4][0] ? "" : " none"), r.values[4][0] ? "Yes" : "No"));   // a check marks the best score
     }));
   })();
 
   (function industrial() {
-    var T = D.tables.industrial, table = $("t-industrial"), seg = $("ds-seg");
+    var T = D.tables.industrial, table = $("t-industrial"), columns = T.metrics.concat(["FPS"]);
     var order = [5, 0, 1, 2, 3, 4];                                   // Mean first
-    order.forEach(function (d, k) {
-      var label = el("label"), input = el("input");
-      input.type = "radio"; input.name = "dataset"; input.value = d; input.checked = k === 0;
-      label.appendChild(input); label.appendChild(document.createTextNode(T.datasets[d] === "Mean" ? "Mean of five" : T.datasets[d]));
-      seg.appendChild(label);
-      input.addEventListener("change", function () { draw(d); });
-    });
+    radios($("ds-seg"), "dataset", order.map(function (d) { return [d, T.datasets[d] === "Mean" ? "Mean of five" : T.datasets[d]]; }), draw);
+    metricPicker(table, columns);
     function draw(d) {
       table.textContent = "";
       var thead = el("thead");
-      thead.appendChild(headRow(["Method", "Train"].concat(T.metrics, ["FPS"])));
+      thead.appendChild(headRow(["Method", "Train"].concat(columns.map(function (c, i) { return [c, "m m" + i, UP]; }))));
       table.appendChild(thead);
       table.appendChild(body(T.rows, 7, function (r, tr) {
+        tr.tabIndex = 0;
         tr.appendChild(el("td", r.kind === "Auxiliary-trained ZSAD" ? "" : "none", r.kind === "Auxiliary-trained ZSAD" ? "AD" : DASH));
-        r.values[d].forEach(function (v) { tr.appendChild(valueCell(v)); });
-        tr.appendChild(valueCell(r.fps));
+        r.values[d].concat([r.fps]).forEach(function (v, i) { tr.appendChild(valueCell(v, "m m" + i)); });
       }));
     }
+    function mark(e) {
+      var tr = e.target.closest("tr[data-method]"), name = tr ? tr.dataset.method : null;
+      markPoint(name); markRow(name);
+    }
+    function clear() { markPoint(null); markRow(null); }
+    table.addEventListener("pointerover", mark); table.addEventListener("focusin", mark);
+    table.addEventListener("pointerleave", clear); table.addEventListener("focusout", clear);
     draw(5);
   })();
 
   (function medical() {
-    var T = D.tables.medical, table = $("t-medical"), thead = el("thead");
-    thead.appendChild(headRow([""].concat(T.datasets.map(function (n) { return { text: n, span: 2 }; })), "top"));
-    var second = ["Method"];
-    T.metrics.forEach(function (m) { second.push(m[0], m[1]); });
-    thead.appendChild(headRow(second));
-    table.appendChild(thead);
-    table.appendChild(body(T.rows, 19, function (r, tr) {
-      r.values.forEach(function (pair) { tr.appendChild(valueCell(pair[0])); tr.appendChild(valueCell(pair[1])); });
-    }));
+    var T = D.tables.medical, table = $("t-medical");
+    picker(table, "dataset-pick", "Dataset", "medical", T.datasets.map(function (n, d) { return [d, n]; }), draw);
+    function draw(d) {
+      table.textContent = "";
+      var thead = el("thead"), pixel = T.metrics[d][1] === "PRO";
+      thead.appendChild(headRow(["Method", [pixel ? "Pixel AUC" : "Image AUC", "", UP], [pixel ? "PRO" : "Image AP", "", UP]]));
+      table.appendChild(thead);
+      table.appendChild(body(T.rows, 3, function (r, tr) {
+        r.values[d].forEach(function (v) { tr.appendChild(valueCell(v)); });
+      }));
+    }
+    draw(0);
   })();
 
   /* ---------------------------------------------------------------- chart: image AUROC against throughput */
@@ -225,8 +249,15 @@
       n.setAttribute("aria-label", p.name + ", " + p.kind + ", mean image AUROC " + p.y.toFixed(1) + ", " + p.x + " images per second");
       return n;
     }
+    markPoint = function (name) {                                     // no tooltip: the chart keeps the mean, the table may show one dataset
+      show(null);
+      svg.classList.toggle("linking", !!name);
+      placed.forEach(function (q) { q.node.classList.toggle("on", q.p.name === name); });
+    };
     function show(p) {
+      svg.classList.remove("linking");
       placed.forEach(function (q) { q.node.classList.toggle("on", q.p === p); });
+      markRow(p ? p.name : null);
       if (!p) { tip.classList.remove("on"); return; }
       tip.textContent = "";
       tip.appendChild(el("b", "", p.name));
@@ -263,7 +294,7 @@
       var xt = svgEl("text", { class: "axis-title", x: (m.l + W - m.r) / 2, y: Hh - 6, "text-anchor": "middle" });
       xt.textContent = "throughput (images per second, log scale)"; svg.appendChild(xt);
       var yt = svgEl("text", { class: "axis-title", x: m.l - 34, y: m.t - 12, "text-anchor": "start" });
-      yt.textContent = "mean image AUROC (%)"; svg.appendChild(yt);
+      yt.textContent = small ? "image AUROC, mean of five (%)" : "image AUROC, mean of five datasets (%)"; svg.appendChild(yt);
       (small ? ["external API,", "sequential", "requests"] : ["external API,", "sequential requests"]).forEach(function (line, i) {
         var t = svgEl("text", { x: (bx0 + bx1) / 2, y: by1 + 16 + i * 14, "text-anchor": "middle" }); t.textContent = line; svg.appendChild(t);
       });
@@ -302,16 +333,35 @@
     var G = D.gallery, thumbs = $("thumbs"), methods = $("methods"), state = { s: G.samples[0], m: G.methods[0] };
     var src = function (s, name, ext) { return "assets/img/maps/" + s.key + "-" + name + "." + (ext || "webp"); };
     var describe = function (s) { return s.dataset + (s.note ? ", " + s.note : ""); };
-    G.samples.forEach(function (s, k) {
-      s.note = /^(polyp)$/.test(s.category) ? "" : (/^\d+$/.test(s.category) ? "category " + s.category : s.category);
-      var label = el("label"), input = el("input"), img = el("img");
-      input.type = "radio"; input.name = "example"; input.checked = k === 0;
-      input.setAttribute("aria-label", describe(s));
-      img.src = src(s, "image"); img.alt = ""; img.loading = "lazy"; img.width = 320; img.height = 320;
-      label.appendChild(input); label.appendChild(img); label.appendChild(el("span", "", s.dataset));
-      thumbs.appendChild(label);
-      input.addEventListener("change", function () { state.s = s; update(true); });
+    var panel = $("comparison"), expand = $("expand");
+    function toggle(open) {
+      panel.hidden = !open;
+      expand.setAttribute("aria-expanded", String(open));
+      expand.textContent = open ? "Hide comparison" : "Compare methods";
+      G.samples.forEach(function (s, i) {
+        thumbs.children[i].setAttribute("aria-pressed", String(open && state.s === s));
+      });
+    }
+    function preview() {
+      var layer = document.querySelector('input[name="preview"]:checked').value;
+      G.samples.forEach(function (s, i) { thumbs.children[i].querySelector("img").src = src(s, layer); });
+    }
+    G.samples.forEach(function (s) {
+      s.note = /^\d+$/.test(s.category) ? "category " + s.category : s.category;
+      var button = el("button"), img = el("img");
+      button.type = "button";
+      button.setAttribute("aria-controls", "comparison");
+      button.setAttribute("aria-label", "Compare methods on " + describe(s));
+      img.alt = ""; img.loading = "lazy"; img.width = 320; img.height = 320;
+      button.append(img, s.dataset);
+      thumbs.appendChild(button);
+      button.addEventListener("click", function () {
+        state.s = s; update(true); toggle(true);
+      });
     });
+    document.querySelectorAll('input[name="preview"]').forEach(function (input) { input.addEventListener("change", preview); });
+    expand.addEventListener("click", function () { toggle(panel.hidden); });
+    preview(); toggle(false);
     G.methods.forEach(function (m, k) {
       var label = el("label", m.key === "ours" ? "ours" : ""), input = el("input"), img = el("img");
       input.type = "radio"; input.name = "method"; input.checked = k === 0;

@@ -1,0 +1,36 @@
+/* Controls and small-screen layout of the interactive overview. Loaded after site.css. */
+.flow-plate { container-type: inline-size; }
+.flow-svg { min-width: 0; }                           /* the complete diagram always fits the page */
+.flow-scroll.is-large .flow-svg { min-width: 60rem; }
+.flow-scroll.is-large:focus-visible { outline-offset: -3px; }
+
+.flow-controls { display: flex; flex: none; flex-wrap: wrap; gap: 0.5rem; }
+.flow-play, .flow-btn { min-height: 2.4rem; padding: 0 0.95rem; border: 1px solid var(--rule); border-radius: 0.5rem; font: inherit; font-size: 0.88rem;
+  font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+.flow-play { display: inline-flex; align-items: center; gap: 0.45rem; width: auto; height: auto; min-width: 5.6rem; border-color: var(--answer); }
+.flow-play svg { width: 0.85rem; height: 0.85rem; }
+.flow-btn { background: var(--surface); color: var(--ink); }
+.flow-btn:hover { border-color: var(--ink-3); }
+.flow-btn[aria-pressed="true"] { border-color: var(--answer); background: var(--answer-soft); color: var(--answer-ink); }
+.flow-zoom { display: none; }
+
+.flow-detail.is-all { display: block; padding-block: 0.85rem; }
+.flow-hint { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+
+@container (max-width: 60rem) {
+  .flow-zoom { display: block; }
+  .flow-bar { flex-direction: column; align-items: stretch; gap: 0.9rem; }
+  .flow-track { flex: none; }
+  .flow-steps .lab { display: block; white-space: normal; line-height: 1.2; }
+}
+@container (max-width: 44rem) {
+  .flow-play, .flow-btn { padding-inline: 0.7rem; }
+  .flow-detail { align-content: start; }
+  .flow-rail { display: none; }
+  .flow-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem 0.2rem; }
+  .flow-steps .dot { width: 1.9rem; height: 1.9rem; font-size: 0.8rem; }
+  .flow-steps .lab { font-size: 0.72rem; }
+}
+@container (max-width: 20rem) {
+  .flow-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

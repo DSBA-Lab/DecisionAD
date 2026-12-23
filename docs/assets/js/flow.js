@@ -1,5 +1,5 @@
-/* Interactive overview. The diagram is drawn here and played step by step: the image and the question enter on the
-   left, and every module appears when its inputs arrive. Coordinates are in the 1280 x 444 view box of the diagram. */
+/* Interactive overview. The diagram is drawn here and first shown complete. It is played step by step once, when it first comes into view, and on request: the
+   image and the question enter on the left, and every module appears when its inputs arrive. Coordinates are in the 1280 x 444 view box of the diagram. */
 (function () {
   "use strict";
   var root = document.getElementById("flow"), W = window.DAD_DRAW;
@@ -71,14 +71,14 @@
   var gBands = S("g", { "class": "fb" }, svg), gEdges = S("g", {}, svg), gNodes = S("g", {}, svg), gPackets = S("g", { "class": "fp" }, svg);
 
   function node(step, t, color, hit, build) {
-    var g = S("g", { "class": "fn is-todo" }, gNodes), o = { el: g, s: step, t: t };
+    var g = S("g", { "class": "fn is-done" }, gNodes), o = { el: g, s: step, t: t };
     g.style.setProperty("--c", color);
     build(g, o);
     if (hit) {
       S("rect", { x: hit[0], y: hit[1], width: hit[2], height: hit[3], rx: 8, "class": "hit" }, g);
       g.classList.add("can"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", STEPS[step].title);
-      g.addEventListener("click", function () { stop(); show(step, true); });
-      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stop(); show(step, true); } });
+      g.addEventListener("click", function () { stop(); pick(step); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stop(); pick(step); } });
     }
     items.push(o);
     return o;
@@ -96,7 +96,7 @@
   }
   function edge(step, t, color, pts, opt) {
     opt = opt || {};
-    var g = S("g", { "class": "fe is-todo" + (opt.kind ? " k-" + opt.kind : "") }, gEdges);
+    var g = S("g", { "class": "fe is-done" + (opt.kind ? " k-" + opt.kind : "") }, gEdges);
     g.style.setProperty("--c", color);
     var n = pts.length, tip = pts[n - 1], prev = pts[n - 2], a = Math.atan2(tip[1] - prev[1], tip[0] - prev[0]);
     var line = pts.slice();
@@ -133,7 +133,7 @@
     var total = qLines.join("").length, t0 = null;
     qText.forEach(function (t) { t.textContent = ""; });
     var tick = function (now) {
-      if (bubble.el.classList.contains("is-todo")) return;
+      if (!bubble.el.classList.contains("is-on")) return;
       t0 = t0 || now;
       var shown = Math.min(total, Math.floor((now - t0) / 16)), left = shown;
       qText.forEach(function (t, k) { t.textContent = qLines[k].slice(0, Math.max(0, left)); left -= qLines[k].length; });
@@ -275,7 +275,7 @@
   });
 
   /* ------------------------------------------------------------ playing a step */
-  var timers = [], runs = [], current = 0;
+  var ALL = -1, timers = [], runs = [], current = ALL;     // ALL: the complete diagram, no step selected
   function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
   function state(o, st) {
     o.el.classList.remove("is-todo", "is-on", "is-done", "going"); o.el.classList.add("is-" + st);
@@ -310,7 +310,7 @@
     runs.forEach(function (r) { r.stop = true; }); runs = [];
     current = i;
     items.forEach(function (o) {
-      if (o.s < i) { state(o, "done"); if (o.enter) o.enter(false); }
+      if (i === ALL || o.s < i) { state(o, "done"); if (o.enter) o.enter(false); }
       else if (o.s > i) state(o, "todo");
       else if (!animate || still) { state(o, "on"); if (o.enter) o.enter(false); }
       else {
@@ -320,7 +320,7 @@
     });
   }
 
-  /* ------------------------------------------------------------ steps, detail and autoplay */
+  /* ------------------------------------------------------------ steps, detail and playback */
   function dotOf(st) {
     var dot = E("span", "dot");
     if (st.badge === "*") W.flake(S("svg", { viewBox: "-8 -8 16 16", "aria-hidden": "true" }, dot), 0, 0, 5.5); else dot.textContent = st.badge;
@@ -330,13 +330,26 @@
     var li = E("li"), b = E("button");
     b.type = "button"; b.style.setProperty("--c", st.color);
     b.appendChild(dotOf(st)); b.appendChild(E("span", "lab", st.chip));
-    b.addEventListener("click", function () { stop(); show(i, true); });
+    b.addEventListener("click", function () { stop(); pick(i); });
     li.appendChild(b); stepsEl.appendChild(li);
   });
 
+  var controls = E("div", "flow-controls"), playLabel = E("span", "", "Play"),
+      allBtn = E("button", "flow-btn", "Show all"), zoomBtn = E("button", "flow-btn flow-zoom", "Enlarge diagram");
+  allBtn.type = zoomBtn.type = "button";
+  playBtn.parentNode.insertBefore(controls, playBtn);
+  playBtn.removeAttribute("aria-label"); playBtn.appendChild(playLabel);
+  controls.appendChild(playBtn); controls.appendChild(allBtn); controls.appendChild(zoomBtn);
+
   function drawDetail(i, quiet) {
+    detail.textContent = "";
+    detail.classList.toggle("is-all", i === ALL);
+    if (i === ALL) {
+      detail.appendChild(E("p", "flow-hint", "Select a step to read its explanation, or press Play to follow the method from input to output."));
+      return;
+    }
     var st = STEPS[i];
-    detail.textContent = ""; detail.style.setProperty("--c", st.color);
+    detail.style.setProperty("--c", st.color);
     var ill = E("div", "flow-ill"), body = E("div", "flow-text"), head = E("div", "flow-head"), titles = E("div");
     W.ILL[st.key](ill);
     titles.appendChild(E("h3", "", st.title)); titles.appendChild(E("p", "flow-gist", st.gist));
@@ -350,29 +363,33 @@
     detail.appendChild(ill); detail.appendChild(body);
     if (!quiet && !still) { detail.classList.remove("in"); void detail.offsetWidth; detail.classList.add("in"); }
   }
+  var panel = 0;
+  function hold() { detail.style.minHeight = current === ALL ? "" : panel + "px"; }
   function fit() {                                    // keep the height of the panel fixed while the steps change
-    detail.style.minHeight = "";
-    var h = 0;
-    STEPS.forEach(function (_, i) { drawDetail(i, true); h = Math.max(h, detail.offsetHeight); });
-    drawDetail(current, true);
-    detail.style.minHeight = h + "px";
+    detail.style.minHeight = ""; panel = 0;
+    STEPS.forEach(function (_, i) { drawDetail(i, true); panel = Math.max(panel, detail.offsetHeight); });
+    drawDetail(current, true); hold();
   }
 
   var auto = false, timer = null;
   function mark() {
     stepsEl.querySelectorAll("button").forEach(function (b, k) {
-      b.classList.toggle("done", k < current); b.classList.toggle("on", k === current);
+      b.classList.toggle("done", current === ALL || k < current); b.classList.toggle("on", k === current);
       if (k === current) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
     var moving = auto && current < LAST;
     fill.style.transitionDuration = (moving ? STEPS[current].dur : 250) + "ms";
-    fill.style.width = (100 * (moving ? current + 1 : current) / LAST) + "%";
+    fill.style.width = (100 * Math.max(0, moving ? current + 1 : current) / LAST) + "%";
     playBtn.classList.toggle("playing", auto);
-    playBtn.setAttribute("aria-label", auto ? "Pause" : current === LAST ? "Play again" : "Play");
+    playLabel.textContent = auto ? "Pause" : "Play";
+    allBtn.setAttribute("aria-pressed", String(current === ALL));
   }
   function show(i, animate) {
-    go(i, animate); drawDetail(i); mark();
-    if (scroller.scrollWidth > scroller.clientWidth + 4) {
+    go(i, animate); drawDetail(i); hold(); mark();
+  }
+  function pick(i) {                                  // a step chosen by the reader; only this moves the enlarged diagram
+    show(i, true);
+    if (scroller.classList.contains("is-large")) {
       var x = STEPS[i].focus / 1280 * scroller.scrollWidth - scroller.clientWidth / 2;
       scroller.scrollTo({ left: Math.max(0, x), behavior: still ? "auto" : "smooth" });
     }
@@ -387,10 +404,37 @@
   function play() { auto = true; show(current >= LAST ? 0 : current + 1, true); schedule(); }
 
   playBtn.addEventListener("click", function () { if (auto) stop(); else play(); });
-  root.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight" && current < LAST) { stop(); show(current + 1, true); e.preventDefault(); }
-    else if (e.key === "ArrowLeft" && current > 0) { stop(); show(current - 1, true); e.preventDefault(); }
+  allBtn.addEventListener("click", function () { stop(); show(ALL, false); });
+  zoomBtn.addEventListener("click", function () {
+    var large = scroller.classList.toggle("is-large");
+    zoomBtn.textContent = large ? "Fit diagram" : "Enlarge diagram";
+    if (large) scroller.setAttribute("tabindex", "0"); else scroller.removeAttribute("tabindex");
   });
+  root.addEventListener("keydown", function (e) {
+    if (e.target === scroller) return;                // the arrow keys scroll the enlarged diagram
+    if (e.key === "ArrowRight" && current < LAST) { stop(); pick(current + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" && current > 0) { stop(); pick(current - 1); e.preventDefault(); }
+  });
+
+  /* Autoplay: once, after the diagram has stayed in view for a moment, unless the reader has already used the figure.
+     Any playback pauses when the figure leaves the view, the tab is hidden or the full-size figure covers the page. */
+  var armed = !still, inView = false, dwell = null;
+  function disarm() { armed = false; clearTimeout(dwell); }
+  function arrive() {
+    clearTimeout(dwell);
+    if (armed && inView && !document.hidden) dwell = setTimeout(function () { disarm(); play(); }, 600);
+  }
+  root.addEventListener("click", disarm, true);
+  root.addEventListener("focusin", disarm);
+  playBtn.addEventListener("pointerdown", disarm);    // a press must not turn into a pause if autoplay starts under it
+  document.getElementById("zoom-open").addEventListener("click", stop);
+  document.addEventListener("visibilitychange", function () { if (document.hidden && auto) stop(); arrive(); });
+  var plate = scroller.parentNode, watch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.target === scroller) { inView = e.intersectionRatio >= 0.6; arrive(); }
+      else if (!e.isIntersecting && auto) stop();
+    });
+  }, { threshold: [0, 0.6] });
 
   var width = window.innerWidth, pending = null;
   window.addEventListener("resize", function () {
@@ -398,17 +442,7 @@
     pending = setTimeout(function () { if (window.innerWidth !== width) { width = window.innerWidth; fit(); } }, 150);
   });
 
-  var canPlay = !still && "IntersectionObserver" in window;
-  current = canPlay ? 0 : LAST;
-  go(current, false); fit(); mark();
+  go(ALL, false); fit(); mark();
+  watch.observe(scroller); watch.observe(plate);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  if (canPlay) {
-    var seen = false, away = false;
-    new IntersectionObserver(function (en) {
-      var vis = en[0].isIntersecting;
-      if (vis && !seen) { seen = true; auto = true; show(0, true); schedule(); }
-      else if (!vis && auto) { away = true; stop(); }
-      else if (vis && away) { away = false; play(); }
-    }, { threshold: 0.45 }).observe(scroller);
-  }
 })();

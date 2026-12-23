@@ -1,23 +1,57 @@
-# DecisionAD
+<div align="center">
 
-**Training-Free Anomaly Detection with Consistent Answers and Visual Evidence**
+<img src="docs/assets/img/mark.svg" width="62" alt="DecisionAD">
 
-Woojun Lee, Jungi Lee, Pilsung Kang<sup>†</sup> (Seoul National University)<br>
-<sup>†</sup>Corresponding author
+<h1>DecisionAD: Training-Free Anomaly Detection<br>with Consistent Answers and Visual Evidence</h1>
 
-[Paper](https://arxiv.org/abs/2611.41111) · [Project page](https://dsba-lab.github.io/DecisionAD/)
+<b>arXiv:2611.41111</b> &nbsp;·&nbsp; Official PyTorch implementation
 
-DecisionAD answers a yes/no question about defects in an image with a probability, and shows the evidence for its
-answer as a map. It uses a frozen vision encoder and its paired text encoder. Nothing is trained, and it needs neither
-defect data nor category names.
+<b><a href="https://woojunlee.me">Woojun Lee</a> &nbsp;&nbsp; <a href="https://orcid.org/0000-0002-0496-5518">Jungi Lee</a> &nbsp;&nbsp; <a href="https://orcid.org/0000-0001-7663-3937">Pilsung Kang</a><sup>†</sup></b>
 
-- **Consistent answers.** A presence question ("Is there a defect?") and an absence question ("Is this part free of
-  defects?") about the same image receive probabilities that sum to one.
-- **Visual evidence.** The answer is computed from an evidence map on the patch grid, so the strongest region of the
-  map raises the probability of the answer yes.
-- **One frozen encoder.** One forward pass and one short backward pass through C-RADIOv4-SO400M per image.
+<a href="https://dsba.snu.ac.kr/"><img src="docs/assets/img/dsba-logo.svg" width="22" height="22" alt="" align="absmiddle"> <b>DSBA Lab</b></a> &nbsp;·&nbsp; Seoul National University
 
-![Overview](docs/assets/img/fig/overview.webp)
+<sub>Department of Industrial Engineering &nbsp;·&nbsp; † Corresponding author</sub>
+
+<b><a href="https://arxiv.org/abs/2611.41111">Paper</a></b> &nbsp;·&nbsp;
+<b><a href="https://dsba-lab.github.io/DecisionAD/">Project page</a></b> &nbsp;·&nbsp;
+<b><a href="#citation">Citation</a></b>
+
+</div>
+
+**TL;DR** DecisionAD answers yes/no questions about defects and shows which image regions support the answer.
+Reversing the question changes the probability of “yes” but **leaves the defect probability and evidence map unchanged**.
+No defect training data or category names are needed.
+
+<p align="center">
+  <a href="https://dsba-lab.github.io/DecisionAD/#maps"><img src="docs/assets/img/evidence-strip.webp" width="100%" alt="Original images above DecisionAD evidence maps for a zipper, candles, tubes, a metal part and a pill"></a>
+  <br>
+  <sub>Images (top) and DecisionAD evidence maps (bottom) from MVTec AD, VisA, MPDD, BTAD and Real-IAD.
+  <a href="https://dsba-lab.github.io/DecisionAD/#maps">Compare six methods</a></sub>
+</p>
+
+## One image, two questions
+
+For the cracked hazelnut in the [demo](https://dsba-lab.github.io/DecisionAD/#demo), the two questions give opposite answers:
+
+| Question | P(yes) | P(defect) |
+| --- | ---: | ---: |
+| Is there a defect? | 98.9% | 98.9% |
+| Is it defect-free? | 1.1% | 98.9% |
+
+Once DecisionAD identifies the question’s polarity, it uses the same image score for both questions.
+[Explore consistency across models](https://dsba-lab.github.io/DecisionAD/#challenges) or
+[compare accuracy and speed](https://dsba-lab.github.io/DecisionAD/#results).
+
+<details>
+<summary><b>How DecisionAD computes the answer</b></summary>
+
+DecisionAD uses one forward pass and one short backward pass through a frozen C-RADIOv4-SO400M encoder.
+It combines evidence from unusual patches with the regions that influence the answer score, then pools the map
+and combines it with the image-level score. [Follow the steps](https://dsba-lab.github.io/DecisionAD/#method).
+
+![DecisionAD overview](docs/assets/img/fig/overview.webp)
+
+</details>
 
 ## Installation
 
@@ -155,8 +189,8 @@ used, with the same values up to rounding and about 30% more time per image. `DE
 ## License and acknowledgments
 
 The code in this repository is released under the [MIT License](LICENSE). The C-RADIOv4 weights and the RADIO code
-have their own licenses from NVIDIA, and each dataset keeps the license of its source. This repository includes none of
-them. The dataset images shown on the project page come from the test sets of the datasets named there.
+have their own licenses from NVIDIA. This repository does not include the weights or full datasets. The example
+images in this README and on the project page come from the named test sets and remain under their original licenses.
 
 DecisionAD builds on [RADIO](https://github.com/NVlabs/RADIO), [SigLIP 2](https://arxiv.org/abs/2502.14786) and
 [SAM 3](https://arxiv.org/abs/2511.16719). The dataset layouts follow
